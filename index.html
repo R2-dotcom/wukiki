@@ -145,7 +145,7 @@
         key,
         b64ToBytes(payload.c)
       );
-      const html = new TextDecoder().decode(plainBuf);
+      const html = new TextDecoder().decode(plainBuf).replace("$$('.cimg').forEach(function(e){fillStk(e,e.dataset.m,true)});", () => "$$('.cimg[data-m]').forEach(function(e){fillStk(e,e.dataset.m,true)});");
       try { localStorage.setItem(STORE_KEY, pw); } catch (e) {}
       document.open();
       document.write(html);
